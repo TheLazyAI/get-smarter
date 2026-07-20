@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 
-import { renderDoctor, resolveMessage, scanInbox } from "../src/scanner.ts";
+import { renderDoctor, renderInbox, resolveMessage, scanInbox } from "../src/scanner.ts";
 
 const fixture = resolve("examples/existing-project");
 
@@ -28,6 +28,7 @@ test("shows each agent only open work addressed to it", async () => {
     "okf/coordination/002-claude-active-work.md",
   ]);
   assert.equal(codex.issues.length, 0);
+  assert.match(renderInbox(codex), /Source: project-local okf\/coordination\//);
 });
 
 test("previews resolution, applies it, and removes resolved work from the next introduction", async () => {

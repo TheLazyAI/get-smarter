@@ -181,7 +181,10 @@ export async function scanInbox(projectPath: string, agent: string): Promise<Sca
 
 export function renderInbox(result: ScanResult): string {
   const count = result.messages.length;
-  const lines = [`${count} open item${count === 1 ? "" : "s"} for ${result.agent}`];
+  const lines = [
+    `${count} open item${count === 1 ? "" : "s"} for ${result.agent}`,
+    "Source: project-local okf/coordination/",
+  ];
   for (const message of result.messages) {
     lines.push("", `${message.title}`, `From: ${message.author}`, `Path: ${message.path}`);
   }

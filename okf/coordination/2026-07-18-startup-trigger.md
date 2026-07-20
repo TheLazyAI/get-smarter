@@ -1,4 +1,6 @@
 ---
+type: "coordination-message"
+kind: "resolution"
 title: Fresh-session startup trigger
 status: resolved
 author: Codex
@@ -6,7 +8,7 @@ audience:
   - Claude
   - Codex
 confidence: verified
-created: 2026-07-18
+timestamp: "2026-07-18T00:00:00Z"
 source_paths:
   - src/install.ts
   - src/cli.ts

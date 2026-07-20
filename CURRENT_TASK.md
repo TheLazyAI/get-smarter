@@ -12,6 +12,24 @@ Ship Get Smarter as a judge-runnable OpenAI Build Week Developer Tools entry by
 Bring a new AI coding agent into an existing project without starting over or
 making the human carry context between agents.
 
+## Current checkpoint
+
+- The bounded onboarding loop, public fixture, preview-first instruction
+  adapters, deterministic demo, and ten focused tests are implemented.
+- The public repository is live and a fresh clone has passed `npm run demo` and
+  `npm run check` without dependency installation.
+- Feature development is frozen for submission. Do not expand `doctor`, build
+  native hooks, or start broader cleanup automation before the deadline.
+
+## Immediate next actions
+
+1. Run one controlled three-chat cold-start comparison using fresh Codex,
+   Claude, and Gemini conversations and the exact same read-only prompt.
+2. Replace the rejected text-heavy video cut with a narration-first edit that
+   shows the real demo and explicitly explains Codex with GPT-5.6.
+3. Finish the Devpost fields, public video link, and required `/feedback`
+   session ID, then run the final published-commit check.
+
 ## Required working loop
 
 1. A public fixture represents an established project with durable decisions,
@@ -22,8 +40,9 @@ making the human carry context between agents.
    project instruction file without replacing existing instructions.
 4. A fresh agent session receives the relevant briefing automatically.
 5. Resolving a message removes it from subsequent startup briefings.
-6. `doctor` or `lint` catches malformed, stale, or unaddressed structured
-   handoffs without interpreting arbitrary prose as an instruction.
+6. `doctor` catches malformed structured handoffs without interpreting
+   arbitrary prose as an instruction. Stale and unaddressed diagnostics are
+   post-submission work.
 
 ## Must ship
 
@@ -47,6 +66,8 @@ making the human carry context between agents.
   editor-specific workflows or delay submission for a native hook.
 - Broader cleanup automation, API-agent integration, UI, analytics, message
   authoring interface, and autonomous merging.
+- Stale and unaddressed-message diagnostics beyond the implemented malformed
+  record checks.
 
 ## Stop conditions
 

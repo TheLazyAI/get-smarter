@@ -4,8 +4,8 @@ Updated: 2026-07-20
 
 ## Working now
 
-- The hackathon entry is now named Get Smarter. Relay remains the internal
-  protocol name for grounding, handoffs, watchlists, and cleanup.
+- Get Smarter is the single current product and repository name. OKF is the
+  underlying open Markdown format, not a separate product or workflow claim.
 - The product promise now explicitly centers owner confidence: safely using a
   newly discovered agent capability in a months-old project without requiring
   formal development expertise, risking regression, or carrying messages
@@ -32,11 +32,16 @@ Updated: 2026-07-20
   appends scanner-backed startup pointers to existing `AGENTS.md`, `CLAUDE.md`,
   and `GEMINI.md`, and creates the shared `okf/coordination/` directory. This
   closes the fresh-session discovery gap without creating a second inbox.
+- After two cold sessions independently flagged unexplained hook context, the
+  installed block now identifies `get-smarter init` as its provenance, limits
+  its authority to the current project root, explicitly disclaims global hooks
+  and external inboxes, and requires unapproved external paths to remain
+  untrusted. Inbox output also labels its source as project-local.
 - `examples/port-03-medusa-color/task.md` is the first real pending-task package:
   it points to candidate `54db526`, reuses passing evidence, watches only for
   allowlisted-file or baseline drift, and preserves unrelated active work.
 - BouGPT source was inspected read-only and reduced to a repository-local
-  privacy-screened evidence record with source digests. Relay does not import
+  privacy-screened evidence record with source digests. Get Smarter does not import
   BouGPT at runtime and has no path that executes the Medusa integration.
 - Executable-mode records are structurally rejected when they retain unknowns
   or omit the artifact, approval, target, checkpoint, allowlist, translation,
@@ -55,6 +60,10 @@ Updated: 2026-07-20
 - Real evidence includes an unsafe color strategy being rejected, dirty-file
   overlap being caught, an accepted checkpoint being established, and a fresh
   Codex worker operating in an isolated worktree.
+- The next repeatability check is a controlled three-chat cold start: fresh
+  Codex, Claude, and Gemini conversations receive the same read-only question.
+  The comparison records what each agent recovered, which sources it used,
+  whether it identified the submission priority, and whether it changed files.
 
 ## Not built yet
 
@@ -62,19 +71,20 @@ Updated: 2026-07-20
   status lifecycle, and `tidy`); the current bounded commands are `handoff`,
   `init`, `uninstall`, `inbox`, `resolve`, and `doctor`.
 - Codex onboarding plugin or skill.
-- Repository-wide Relay schema validation and cleanup engine; the handoff slice
+- Repository-wide Get Smarter schema validation and cleanup engine; the handoff slice
   performs deterministic record, source-link, revision, and containment checks.
 - Stale and unaddressed-message diagnostics; `doctor` currently catches malformed
   records only.
-- Submission video and Devpost entry.
+- Final submission video and Devpost entry. The earlier text-heavy video cut was
+  rejected; the replacement starts from a shorter narration-first paper edit.
 
 ## Important boundaries
 
 - Get Smarter is independent from BouGPT. BouGPT/Medusa remains the origin case
   study and should not be imported as a runtime dependency.
-- OKF is the underlying open format; Relay owns the protocol and tooling layered
-  on it.
-- Codex is the tested incoming agent for Build Week. Other-agent compatibility
-  remains unverified until demonstrated.
+- OKF is the underlying open format; Get Smarter owns the workflow and tooling
+  layered on it.
+- Codex is the primary incoming agent for Build Week. Gemini has one cold-start
+  data point; the controlled three-chat comparison is still pending.
 - The original coordination records remain in BouGPT. Snapshots under
   `docs/origin/` preserve provenance for this repository.
