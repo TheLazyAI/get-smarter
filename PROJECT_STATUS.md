@@ -1,9 +1,49 @@
-# Agent Relay project status
+# Get Smarter project status
 
-Updated: 2026-07-16
+Updated: 2026-07-20
 
 ## Working now
 
+- The hackathon entry is now named Get Smarter. Relay remains the internal
+  protocol name for grounding, handoffs, watchlists, and cleanup.
+- The product promise now explicitly centers owner confidence: safely using a
+  newly discovered agent capability in a months-old project without requiring
+  formal development expertise, risking regression, or carrying messages
+  between agents.
+- The first runnable CLI vertical slice validates and renders PORT_02's real,
+  sanitized BouGPT-to-Medusa integration handoff: artifact revision, accepted
+  baseline and candidate, exact six-file containment, sourced timeline,
+  standing watchlist, and exception-only maintainer response contract.
+- The first complete public introduction loop is now implemented. A shared
+  scanner reads structured coordination Markdown, validates required fields,
+  filters by open status and selected audience, previews bounded resolution,
+  and removes resolved work from the next introduction.
+- `examples/existing-project` is a public fictional project with durable
+  decisions, active work, separate Codex and Claude messages, and a resolved
+  historical message. `npm run demo` copies it to a temporary directory and
+  proves the full lifecycle without modifying the fixture.
+- `get-smarter inbox`, `resolve`, and `doctor` are wired into the CLI. Ten tests
+  pass, including audience/status filtering, malformed records, preview safety,
+  path containment, and resolved-message disappearance.
+- A tested `get-smarter init` slice now previews before writing, preserves and
+  appends scanner-backed startup pointers to existing `AGENTS.md`, `CLAUDE.md`,
+  and `GEMINI.md`, and creates the shared `okf/coordination/` directory. This
+  closes the fresh-session discovery gap without creating a second inbox.
+- `examples/port-03-medusa-color/task.md` is the first real pending-task package:
+  it points to candidate `54db526`, reuses passing evidence, watches only for
+  allowlisted-file or baseline drift, and preserves unrelated active work.
+- BouGPT source was inspected read-only and reduced to a repository-local
+  privacy-screened evidence record with source digests. Relay does not import
+  BouGPT at runtime and has no path that executes the Medusa integration.
+- Executable-mode records are structurally rejected when they retain unknowns
+  or omit the artifact, approval, target, checkpoint, allowlist, translation,
+  risk, verification, isolation, or authorization contract. This does not yet
+  create or manage a worktree.
+- One fresh Codex session successfully recovered the objective, boundaries,
+  clean working-tree state, and unbuilt capabilities from the canonical
+  orientation files. This is a single manual onboarding data point, not yet a
+  repeatability or CLI claim.
+- The first versioned protocol slice now defines the read-only `GROUND` phase.
 - A manually exercised, repository-backed coordination process exists in the
   BouGPT project.
 - Claude and Codex independently mapped the safe-introduction workflow and
@@ -15,15 +55,19 @@ Updated: 2026-07-16
 
 ## Not built yet
 
-- Standalone Relay CLI.
+- The broader Get Smarter CLI (full Codex grounding, repository-wide `check`,
+  status lifecycle, and `tidy`); the current bounded commands are `handoff`,
+  `init`, `uninstall`, `inbox`, `resolve`, and `doctor`.
 - Codex onboarding plugin or skill.
-- Deterministic Relay schema validator and cleanup engine.
-- Public months-old-project fixture.
-- Judge-ready installation and demonstration path.
+- Repository-wide Relay schema validation and cleanup engine; the handoff slice
+  performs deterministic record, source-link, revision, and containment checks.
+- Stale and unaddressed-message diagnostics; `doctor` currently catches malformed
+  records only.
+- Submission video, final public repository packaging, and Devpost entry.
 
 ## Important boundaries
 
-- Agent Relay is independent from BouGPT. BouGPT/Medusa remains the origin case
+- Get Smarter is independent from BouGPT. BouGPT/Medusa remains the origin case
   study and should not be imported as a runtime dependency.
 - OKF is the underlying open format; Relay owns the protocol and tooling layered
   on it.

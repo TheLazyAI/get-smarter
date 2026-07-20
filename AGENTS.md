@@ -1,11 +1,11 @@
-# Rules for coding agents working in Agent Relay
+# Rules for coding agents working in Get Smarter
 
 ## What this is
 
-Agent Relay is a repository-native protocol and developer tool for introducing
-Codex into an existing project with accumulated agent-assisted context. It uses
-OKF-compatible Markdown for durable knowledge while adding onboarding,
-coordination, watchlists, cleanup, and safety behavior.
+Get Smarter is a Codex-first hackathon entry for safely introducing Codex into
+an established project with accumulated agent-assisted context. Its internal
+Relay protocol uses OKF-compatible Markdown for durable knowledge while adding
+onboarding, coordination, watchlists, cleanup, and safety behavior.
 
 ## Orientation
 
@@ -38,6 +38,8 @@ At the start of a task, read:
 
 ## Product boundary
 
+- Get Smarter is the entry and human-facing promise. Relay is the internal
+  protocol and implementation vocabulary.
 - OKF is the open knowledge format beneath Relay; do not claim Relay behavior is
   part of the OKF specification.
 - Build Week proves a Codex-first introduction into a Claude-built project.
@@ -46,6 +48,10 @@ At the start of a task, read:
   not a required product workflow.
 - The MVP uses the agents' existing conversation surfaces. Do not build a new
   chat application unless later evidence shows it is necessary.
+- Design for an owner who may not have formal development training and may have
+  experienced regressions from poorly grounded agent work. The product must
+  increase informed control, not require the owner to become an agent courier
+  or change-management expert.
 
 ## Environment
 

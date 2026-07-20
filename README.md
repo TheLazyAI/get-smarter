@@ -1,8 +1,10 @@
-# Agent Relay
+# Get Smarter
 
-Agent Relay helps a developer bring Codex into an existing project that has
-already accumulated months of code, decisions, conventions, active work, and
-agent context.
+**Give Codex the briefing before it touches the code.**
+
+Get Smarter helps someone safely bring Codex into an established project that
+has already accumulated months of code, decisions, conventions, active work,
+and context with another coding agent.
 
 The immediate Build Week question is:
 
@@ -10,29 +12,121 @@ The immediate Build Week question is:
 > with another coding agent—without replaying months of chats, missing important
 > decisions, or undoing active work?
 
-Relay uses OKF-compatible Markdown as its portable knowledge foundation. Relay
-adds the operating protocol: Codex orientation, resident-agent collision checks,
-standing watchlists, persistent human intent, revision-bound approvals, cleanup,
-and safe handoffs into isolated work.
+This problem is especially sharp for an owner without a traditional development
+background. A capable new agent can unlock work that was difficult elsewhere,
+but missing context or an unsafe checkpoint can also undo months of progress.
+Copying messages between agents makes the owner responsible for deciding what
+context survives and often produces defensive, oversized exchanges.
 
-This repository is the independent product. BouGPT and Medusa are its origin
-case study and first real evidence, not dependencies of the eventual tool.
+Get Smarter replaces that fear and courier work with a repository-native
+briefing, explicit checkpoints and boundaries, exception-only collision checks,
+and reversible execution. Claude and Codex remain capable peers: each owns its
+work while contributing the context the other does not have.
 
-## Status
+It does not make the model more intelligent. It makes an already-capable agent
+smarter about this project—especially the decisions and safety practices its
+owner learned the hard way.
 
-The protocol has been exercised manually in a real Claude-to-Codex introduction.
-The standalone CLI and Codex integration are not built yet. See
-`PROJECT_STATUS.md` and `CURRENT_TASK.md` before beginning work.
+The internal **Relay protocol** uses OKF-compatible Markdown as its portable
+knowledge foundation. Relay defines Codex orientation, resident-agent collision
+checks, standing watchlists, persistent human intent, revision-bound approvals,
+cleanup, and safe handoffs into isolated work.
 
-## Intended first experience
+This repository is the independent hackathon entry. BouGPT and Medusa are its
+origin case study and first real evidence, not runtime dependencies.
+
+## What works now
+
+The first complete, deterministic introduction loop is runnable:
+
+1. A privacy-safe established-project fixture holds durable decisions, active
+   work, and separate open messages for Codex and Claude.
+2. The shared scanner returns only open work addressed to the selected agent.
+3. Resolution is preview-first and restricted to `okf/coordination/`.
+4. Once applied, the resolved item disappears from the next introduction.
+5. `doctor` reports malformed structured messages instead of interpreting
+   arbitrary prose as instructions.
+
+The earlier PORT_02 slice remains available as real, sanitized BouGPT-to-Medusa
+handoff evidence. Get Smarter does not modify Medusa.
+
+## Judge path
+
+Node 24 or newer is required. No dependency installation is needed.
 
 ```text
-relay init /path/to/existing-project
-relay onboard codex
-relay check
-relay status
-relay tidy
+npm run demo
+npm run check
 ```
 
-The product should install into an existing repository without overwriting its
-instructions or requiring the project to migrate into a template.
+`npm run demo` copies the public Lantern fixture to a temporary directory, gives
+Codex its one addressed item, records a resolution, and proves the next
+introduction has zero Codex items and a clean doctor result. The source fixture
+is never changed. `npm run check` runs the focused automated tests.
+
+To inspect the commands individually:
+
+```text
+node src/cli.ts inbox examples/existing-project --agent Codex
+node src/cli.ts doctor examples/existing-project
+node src/cli.ts resolve examples/existing-project \
+  okf/coordination/001-codex-doc-index.md \
+  --result "Approved in preview"
+```
+
+Resolution does not write unless `--apply` is supplied. Use a copied fixture if
+you want to exercise the applied command manually.
+
+The original handoff validator is still runnable with `npm run demo:handoff`.
+It validates the PORT_02 record but never executes or authorizes integration.
+
+## Preview installation into an existing project
+
+Preview first; this command does not change the target:
+
+```text
+node src/cli.ts init /path/to/existing-project
+```
+
+After reviewing the small file list, install the marked pointers:
+
+```text
+node src/cli.ts init /path/to/existing-project --apply
+```
+
+The installer preserves existing `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`
+contents, appends a reversible marked pointer for each agent, and ensures the
+shared `okf/coordination/` directory exists. It does not overwrite project
+instructions or treat a coordination message as authority to bypass project
+boundaries.
+
+Preview or apply removal of only the marked instruction blocks; shared records
+are deliberately preserved:
+
+```text
+node src/cli.ts uninstall /path/to/existing-project
+node src/cli.ts uninstall /path/to/existing-project --apply
+```
+
+## Supported environment and limits
+
+- macOS and Linux terminals with Node.js 24 or newer; there are no package
+  dependencies to install. Windows has not yet been tested.
+- The deterministic scanner/resolution loop and preservation-oriented
+  instruction-file adapters are implemented. The public demo does not claim a
+  native editor hook or automatic injection outside that instruction layer.
+- Get Smarter uses the conventional project-instruction layer agents already
+  read. VS Code, Antigravity, Claude Code, and other repository surfaces are
+  doors into the same introduction model, not separate workflows.
+- The real Antigravity evidence is a cold Gemini session with cleared history:
+  after the owner said only “hello,” Gemini found the repository briefing and
+  Claude's open message without the owner copying or summarizing it. This proves
+  the portable instruction-file path, not an Antigravity-native hook.
+
+## How Codex was used
+
+Codex with GPT-5.6 helped inspect the existing BouGPT evidence read-only, reason
+across Claude-authored project records, define the safety boundary, implement
+the TypeScript scanner and CLI, and build the tests and public fixture. Claude's
+project-specific context and Codex's outside implementation perspective met in
+repository records, which is the workflow Get Smarter is designed to enable.

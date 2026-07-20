@@ -1,13 +1,11 @@
-# Existing-project fixture
+# Lantern fixture
 
-This will become a public, synthetic project representing several months of
-agent-assisted development. It should contain enough realistic state to test
-Codex onboarding without private data:
+Lantern is a fictional, privacy-safe established project used to demonstrate a
+cold Get Smarter introduction. It has durable decisions, active work, and
+coordination messages for different agents.
 
-- established product decisions;
-- one active task;
-- one protected working area;
-- one stale or superseded claim;
-- one unresolved unknown;
-- one resident-agent-only collision;
-- and a safe, reversible task Codex can complete.
+Run from the Get Smarter repository:
+
+```text
+node src/cli.ts inbox examples/existing-project --agent Codex
+```

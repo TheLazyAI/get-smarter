@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "PORT_02_COLOR_SYSTEM",
+  "title": "BouGPT-to-Medusa live integration handoff",
+  "mode": "integration-handoff",
+  "currentState": "needs authorized maintainer; latest source record says Medusa main remains unchanged",
+  "messages": [
+    {
+      "id": "artifact-approval",
+      "kind": "reply",
+      "author": "Maryann",
+      "audience": ["Codex"],
+      "status": "resolved",
+      "timestamp": "2026-07-16T03:50:46Z",
+      "summary": "Maryann approved the depth-corrected blue-and-grey artifact profile at its recorded SHA-256 revision.",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    },
+    {
+      "id": "resident-collision-check",
+      "kind": "reply",
+      "author": "Claude",
+      "audience": ["Codex", "Maryann"],
+      "status": "answered",
+      "timestamp": "2026-07-16T05:20:00.000Z",
+      "summary": "The resident check resolved dirty-file overlap, supplied the accepted baseline, and approved the six-file semantic translation.",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    },
+    {
+      "id": "candidate-review",
+      "kind": "proposal",
+      "author": "Codex",
+      "audience": ["Claude", "Maryann"],
+      "status": "answered",
+      "timestamp": "2026-07-16T06:00:00.000Z",
+      "inReplyTo": "resident-collision-check",
+      "summary": "The isolated candidate passed six-file containment, typecheck, build, matched browser evidence, and correction of two review findings.",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    },
+    {
+      "id": "candidate-verdict",
+      "kind": "reply",
+      "author": "Claude",
+      "audience": ["Codex", "Maryann"],
+      "status": "answered",
+      "timestamp": "2026-07-16T23:30:00.000Z",
+      "inReplyTo": "candidate-review",
+      "summary": "The reviewer approved the corrected candidate for Maryann's visual decision, carrying only the remaining evidence exception forward.",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    },
+    {
+      "id": "live-integration-handoff",
+      "kind": "decision-request",
+      "author": "Codex",
+      "audience": ["Authorized Medusa maintainer", "Maryann"],
+      "status": "open",
+      "timestamp": "2026-07-17T09:30:00.000Z",
+      "inReplyTo": "candidate-verdict",
+      "summary": "PORT_02 is accepted for integration. The maintainer must first check current Medusa state, then fast-forward only the exact accepted candidate or report the changed condition.",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    }
+  ],
+  "watchlist": [
+    {
+      "condition": "Current Medusa main must still match the accepted baseline before integration.",
+      "status": "check-at-action",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    },
+    {
+      "condition": "Only the six PORT_02 paths belong to the accepted candidate.",
+      "status": "accepted",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    },
+    {
+      "condition": "PORT_03 and the motion artifact remain outside this handoff.",
+      "status": "accepted",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    }
+  ],
+  "unknowns": [
+    {
+      "field": "current Medusa main at integration time",
+      "reason": "Relay has only the extracted accepted baseline; the authorized maintainer must check for later active-state drift immediately before acting.",
+      "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+    }
+  ],
+  "portEvidence": {
+    "artifact": "BouGPT:artifacts/color-system-calibration.html#maryannDepth",
+    "artifactRevision": "8ba398a469e23daeafa0b81d321c5d25531596f8054598b035c346e97e909da4",
+    "approvalWords": "yes",
+    "approvedAt": "2026-07-16T03:50:46Z",
+    "baselineCommit": "b12d029b41a262e25290033905a3235b3d937fa2",
+    "candidateCommit": "6541df857555e4d1543bb820f9d582d7f6c62299",
+    "targetBranch": "main",
+    "allowlist": [
+      "medusa/dashboard/app/globals.css",
+      "medusa/dashboard/app/layout.tsx",
+      "medusa/dashboard/app/page.tsx",
+      "medusa/dashboard/components/NavRail.tsx",
+      "medusa/dashboard/components/CatalogGrid.tsx",
+      "medusa/dashboard/components/Playdeck.tsx"
+    ],
+    "changedPaths": [
+      "medusa/dashboard/app/globals.css",
+      "medusa/dashboard/app/layout.tsx",
+      "medusa/dashboard/app/page.tsx",
+      "medusa/dashboard/components/NavRail.tsx",
+      "medusa/dashboard/components/CatalogGrid.tsx",
+      "medusa/dashboard/components/Playdeck.tsx"
+    ],
+    "verification": [
+      "official worktree containment verifier passed",
+      "typecheck passed",
+      "production build passed",
+      "lint matched the inherited baseline",
+      "11 matched states captured with zero console or page errors",
+      "two independent-review contrast findings corrected"
+    ],
+    "outcome": "approved for integration",
+    "targetBranchChanged": false,
+    "sourcePaths": ["docs/case-studies/port-02-source-record.md"]
+  },
+  "responseContract": {
+    "blocked": "BLOCKED: <changed condition only>",
+    "completed": "INTEGRATED; HEAD: <full commit>; RUNTIME: <restart required | hot-reloaded | not checked>"
+  },
+  "nextAction": "An authorized Medusa maintainer checks current main and either integrates exactly candidate 6541df857555e4d1543bb820f9d582d7f6c62299 or reports the exception. Relay does not execute it."
+}

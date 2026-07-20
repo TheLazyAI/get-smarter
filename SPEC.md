@@ -1,27 +1,25 @@
-# Agent Relay build specification
+# Get Smarter build specification
 
-## Product promise
+## Entry promise
 
-Bring Codex into an existing, months-old agent-assisted project with the
-smallest trustworthy context needed to work safely.
+Give an owner enough confidence and control to bring Codex into an existing,
+months-old agent-assisted project using the smallest trustworthy context needed
+to work safely.
 
 ## First runnable loop
 
-1. `relay init <repo>` inspects an existing repository and proposes a Relay
-   layer without overwriting existing instructions or current work.
-2. `relay onboard codex` builds the smallest source-grounded Codex orientation
-   set: product identity, current truth, durable decisions, active task,
-   watchlists, unknowns, and safety boundaries.
-3. The resident agent performs an exception-only collision check using context
-   it uniquely holds. Stable conditions are not reverified.
-4. Codex states its understanding and planned scope, then works only within the
-   accepted project boundary. Code-changing demonstrations use an isolated
-   branch or worktree from a named checkpoint.
-5. `relay check` validates structure, sources, links, lifecycle state, and
-   obvious privacy hazards.
-6. `relay tidy` promotes lasting results, resolves or supersedes messages,
-   archives low-value temporary material, detects drift, and rebuilds the
-   smallest trustworthy orientation set.
+1. `get-smarter init <repo>` previews a Relay layer, preserving existing agent
+   instructions and using one shared `okf/coordination/` directory.
+2. `get-smarter init <repo> --apply` installs marked, agent-specific pointers in
+   `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`.
+3. `get-smarter inbox <repo> --agent <name>` validates structured messages and
+   returns only open work addressed to the selected agent.
+4. The incoming agent reads the returned project context, checks explicit
+   authority boundaries, and performs only the addressed work.
+5. `get-smarter resolve` previews or records the result inside the coordination
+   directory; resolved work disappears from subsequent briefings.
+6. `get-smarter doctor` reports malformed records, and `get-smarter uninstall`
+   preview-first removes only Get Smarter's marked instruction blocks.
 
 ## MVP components
 
@@ -41,6 +39,7 @@ smallest trustworthy context needed to work safely.
 - Orchestrating every agent vendor.
 - Fully autonomous merging or deployment.
 - Preserving raw transcripts or routine debugging chatter.
+- Making the owner manually translate, select, or carry messages between agents.
 
 ## Success evidence
 
