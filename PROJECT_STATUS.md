@@ -25,6 +25,9 @@ Updated: 2026-07-20
 - `get-smarter inbox`, `resolve`, and `doctor` are wired into the CLI. Ten tests
   pass, including audience/status filtering, malformed records, preview safety,
   path containment, and resolved-message disappearance.
+- The public repository is live at `https://github.com/TheLazyAI/get-smarter`.
+  A fresh clone of published commit `e0e4a25` passed all ten tests and the
+  deterministic judge demo without installing dependencies.
 - A tested `get-smarter init` slice now previews before writing, preserves and
   appends scanner-backed startup pointers to existing `AGENTS.md`, `CLAUDE.md`,
   and `GEMINI.md`, and creates the shared `okf/coordination/` directory. This
@@ -63,7 +66,7 @@ Updated: 2026-07-20
   performs deterministic record, source-link, revision, and containment checks.
 - Stale and unaddressed-message diagnostics; `doctor` currently catches malformed
   records only.
-- Submission video, final public repository packaging, and Devpost entry.
+- Submission video and Devpost entry.
 
 ## Important boundaries
 

@@ -32,6 +32,8 @@ workflow the project demonstrates.
 
 ## Judge commands
 
+Public repository: <https://github.com/TheLazyAI/get-smarter>
+
 ```text
 npm run demo
 npm run check
@@ -94,10 +96,9 @@ backward.”
 
 ## Remaining submission actions
 
-- Sync the canonical `bougpt/get-smarter` directory into the existing
-  independent submission repository without creating a new Git repository.
-- Confirm repository visibility and license on the submission remote.
 - Record and publish a public YouTube video under three minutes with audio.
 - Add the final public repository and video links to Devpost.
 - Submit the required Codex `/feedback` session ID.
-- Run the two judge commands once from the exact submitted revision.
+
+Publication check completed: a fresh clone of the public repository at commit
+`e0e4a25` passed `npm run check` and `npm run demo` with no installation step.
