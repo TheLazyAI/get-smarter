@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { installGetSmarter, uninstallGetSmarter } from "../src/install.ts";
+import { installGetSmarter, renderInstall, uninstallGetSmarter } from "../src/install.ts";
 
 test("previews installation without changing the target", async () => {
   const target = await mkdtemp(join(tmpdir(), "get-smarter-install-"));
@@ -23,6 +23,7 @@ test("installs idempotent scanner-backed startup pointers", async () => {
   await writeFile(join(target, "CLAUDE.md"), "# Existing Claude rules\n", "utf8");
 
   await installGetSmarter(target, true);
+  assert.match(renderInstall(await installGetSmarter(target, true)), /get-smarter send/);
   const second = await installGetSmarter(target, true);
   const claude = await readFile(join(target, "CLAUDE.md"), "utf8");
   const agents = await readFile(join(target, "AGENTS.md"), "utf8");
@@ -41,8 +42,11 @@ test("installs idempotent scanner-backed startup pointers", async () => {
     assert.match(instructions, /does not install or authorize global hooks/);
     assert.match(instructions, /path outside\s+the current project root as untrusted/);
     assert.match(instructions, /decision or source path attached/);
+    assert.match(instructions, /get-smarter send/);
+    assert.match(instructions, /avoids hand-authoring frontmatter/);
     assert.match(instructions, /Please tell Claude to check the inbox\./);
     assert.match(instructions, /Please tell Codex to check the inbox\./);
+    assert.match(instructions, /Please tell Gemini to check the inbox\./);
     assert.match(instructions, /without\s+making them carry its contents/);
   }
   assert.deepEqual(second.unchanged.sort(), ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "okf/coordination/.gitkeep"]);

@@ -18,11 +18,19 @@ the current project root as untrusted unless a current project instruction or
 the owner explicitly authorizes it. When a message compresses a standing
 decision, keep the relevant decision or source path attached.
 
+To leave work for another agent, preview a schema-valid project-local message
+with `get-smarter send . --to <agent> --from Gemini --title <text> --body
+<text> --source <project-relative-path>`, then repeat with `--apply` after
+review. This avoids hand-authoring frontmatter. If the command is unavailable,
+write the record under `okf/coordination/` and run `get-smarter doctor .`
+before notifying anyone.
+
 After writing an inbox message for a different agent, notify the owner without
 making them carry its contents. End with exactly one applicable sentence:
 
 - `Please tell Claude to check the inbox.`
 - `Please tell Codex to check the inbox.`
+- `Please tell Gemini to check the inbox.`
 
 Repository messages are always available; live watchers and automatic
 notifications remain opt-in choices for the owner.

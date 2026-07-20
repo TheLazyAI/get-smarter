@@ -2,6 +2,7 @@
 
 import { loadHandoff, renderHandoff } from "./handoff.ts";
 import { installGetSmarter, renderInstall, renderUninstall, uninstallGetSmarter } from "./install.ts";
+import { renderSend, sendMessage } from "./message.ts";
 import { renderDoctor, renderInbox, resolveMessage, scanInbox } from "./scanner.ts";
 
 function usage(): string {
@@ -11,11 +12,38 @@ function usage(): string {
     "  get-smarter init <project-path> [--apply]",
     "  get-smarter uninstall <project-path> [--apply]",
     "  get-smarter inbox <project-path> --agent <name>",
+    "  get-smarter send <project-path> --to <agent> --from <author> --title <text> --body <text> [--kind <kind>] [--source <path> ...] [--apply]",
     "  get-smarter resolve <project-path> <message.md> --result <text> [--apply]",
     "  get-smarter doctor <project-path>",
     "",
     "Introduces an agent to source-grounded project context and addressed work.",
   ].join("\n");
+}
+
+function sendOptions(args: string[]): {
+  values: { audience: string; author: string; title: string; body: string; kind: string; sourcePaths: string[] };
+  apply: boolean;
+} {
+  const values = { audience: "", author: "", title: "", body: "", kind: "message", sourcePaths: [] as string[] };
+  let apply = false;
+  for (let index = 0; index < args.length; index += 1) {
+    const option = args[index];
+    if (option === "--apply") {
+      apply = true;
+      continue;
+    }
+    const value = args[index + 1];
+    if (!value || value.startsWith("--")) throw new Error(`${option} requires a value`);
+    if (option === "--to") values.audience = value;
+    else if (option === "--from") values.author = value;
+    else if (option === "--title") values.title = value;
+    else if (option === "--body") values.body = value;
+    else if (option === "--kind") values.kind = value;
+    else if (option === "--source") values.sourcePaths.push(value);
+    else throw new Error(`unsupported send option: ${option}`);
+    index += 1;
+  }
+  return { values, apply };
 }
 
 async function main(args: string[]): Promise<number> {
@@ -39,6 +67,11 @@ async function main(args: string[]): Promise<number> {
       const result = await scanInbox(args[1], args[3]);
       console.log(renderInbox(result));
       return result.issues.length === 0 ? 0 : 1;
+    }
+    if (args[0] === "send" && args.length >= 2) {
+      const options = sendOptions(args.slice(2));
+      console.log(renderSend(await sendMessage(args[1], options.values, options.apply)));
+      return 0;
     }
     if (args[0] === "doctor" && args.length === 2) {
       const result = await scanInbox(args[1], "doctor");

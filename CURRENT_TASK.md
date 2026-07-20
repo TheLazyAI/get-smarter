@@ -15,7 +15,8 @@ making the human carry context between agents.
 ## Current checkpoint
 
 - The bounded onboarding loop, public fixture, preview-first instruction
-  adapters, deterministic demo, and ten focused tests are implemented.
+  adapters, preview-first message authoring, deterministic demo, and fourteen
+  focused tests are implemented.
 - The public repository is live and a fresh clone has passed `npm run demo` and
   `npm run check` without dependency installation.
 - Feature development is frozen for submission. Do not expand `doctor`, build

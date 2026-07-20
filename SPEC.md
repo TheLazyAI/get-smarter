@@ -14,11 +14,14 @@ to work safely.
    `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`.
 3. `get-smarter inbox <repo> --agent <name>` validates structured messages and
    returns only open work addressed to the selected agent.
-4. The incoming agent reads the returned project context, checks explicit
+4. `get-smarter send <repo> ...` previews or creates a schema-valid addressed
+   message in the project-local coordination directory without requiring the
+   author to hand-write frontmatter.
+5. The incoming agent reads the returned project context, checks explicit
    authority boundaries, and performs only the addressed work.
-5. `get-smarter resolve` previews or records the result inside the coordination
+6. `get-smarter resolve` previews or records the result inside the coordination
    directory; resolved work disappears from subsequent briefings.
-6. `get-smarter doctor` reports malformed records, and `get-smarter uninstall`
+7. `get-smarter doctor` reports malformed records, and `get-smarter uninstall`
    preview-first removes only Get Smarter's marked instruction blocks.
 
 ## MVP components

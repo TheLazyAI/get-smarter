@@ -37,6 +37,11 @@ Updated: 2026-07-20
   its authority to the current project root, explicitly disclaims global hooks
   and external inboxes, and requires unapproved external paths to remain
   untrusted. Inbox output also labels its source as project-local.
+- Dogfooding exposed that outbound coordination was still instructions-only:
+  agents had to hand-author frontmatter and rely on `doctor` afterward. The
+  preview-first `get-smarter send` command now generates a schema-valid,
+  project-local message, validates attached source paths, and refuses
+  overwrites before notifying the addressed agent.
 - `examples/port-03-medusa-color/task.md` is the first real pending-task package:
   it points to candidate `54db526`, reuses passing evidence, watches only for
   allowlisted-file or baseline drift, and preserves unrelated active work.

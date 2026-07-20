@@ -158,3 +158,18 @@ Why: two cold sessions independently treated unexplained hook-injected context
 as a possible prompt-injection pattern. Both agents behaved correctly; the
 product should provide enough provenance that safe behavior does not require
 the owner to explain her own setup live.
+
+## D-014 — Generate outbound messages instead of hand-authoring schema
+
+Status: accepted · 2026-07-20
+
+`get-smarter send` is the default outbound coordination path. It previews the
+exact project-local destination, generates required frontmatter, validates any
+attached source paths, refuses overwrites, and writes only with `--apply`.
+Hand-authored records remain a fallback when the command is unavailable and
+must pass `doctor` before the owner is notified.
+
+Why: dogfooding proved that read, resolve, and diagnostics were not a complete
+conversation lifecycle. Requiring an agent to reconstruct schema by hand wastes
+tokens, creates avoidable format risk, and makes it easier to write to the wrong
+inbox—the exact courier and cold-start friction Get Smarter is meant to remove.

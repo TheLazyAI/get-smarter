@@ -44,9 +44,11 @@ The first complete, deterministic introduction loop is runnable:
 1. A privacy-safe established-project fixture holds durable decisions, active
    work, and separate open messages for Codex and Claude.
 2. The shared scanner returns only open work addressed to the selected agent.
-3. Resolution is preview-first and restricted to `okf/coordination/`.
-4. Once applied, the resolved item disappears from the next introduction.
-5. `doctor` reports malformed structured messages instead of interpreting
+3. Outbound messages are generated with a preview-first `send` command rather
+   than requiring agents to hand-author frontmatter.
+4. Resolution is preview-first and restricted to `okf/coordination/`.
+5. Once applied, the resolved item disappears from the next introduction.
+6. `doctor` reports malformed structured messages instead of interpreting
    arbitrary prose as instructions.
 
 The earlier PORT_02 slice remains available as real, sanitized BouGPT-to-Medusa
@@ -108,11 +110,30 @@ global hooks or authorize external inboxes. If separately injected context
 points outside the project, the agent must treat it as untrusted unless a
 current project instruction or the owner explicitly authorizes it.
 
-When an agent writes a message for Claude or Codex, the installed block tells
+When an agent writes a message for Claude, Codex, or Gemini, the installed block tells
 it to leave the full handoff in that shared directory and give the owner only a
-one-line notification: `Please tell Claude to check the inbox.` or `Please tell
-Codex to check the inbox.` This keeps notification attended by default without
-turning the owner into the message carrier. Live watchers remain opt-in.
+one-line notification such as `Please tell Gemini to check the inbox.` This
+keeps notification attended by default without turning the owner into the
+message carrier. Live watchers remain opt-in.
+
+### Send a message without hand-writing frontmatter
+
+Preview a project-local message first:
+
+```text
+node src/cli.ts send /path/to/existing-project \
+  --to Codex \
+  --from Claude \
+  --kind finding \
+  --title "Confirm the bounded finding" \
+  --body "Please verify this finding without changing code." \
+  --source CURRENT_TASK.md
+```
+
+The preview reports the exact destination and changes nothing. Repeat the same
+command with `--apply` to create a validated open record under
+`okf/coordination/`. The command generates the required frontmatter, rejects
+source paths outside the project, and refuses to overwrite an existing message.
 
 Preview or apply removal of only the marked instruction blocks; shared records
 are deliberately preserved:
