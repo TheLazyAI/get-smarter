@@ -23,6 +23,15 @@ briefing, explicit checkpoints and boundaries, exception-only collision checks,
 and reversible execution. Claude and Codex remain capable peers: each owns its
 work while contributing the context the other does not have.
 
+## How You Use It (Zero New Habits)
+
+You shouldn't have to learn how to operate a new complex tool. **You don't operate Get Smarter—your AI agents operate it for you.**
+
+1. **Setup Once**: Ask any AI agent: *"Hey, set up Get Smarter in this repo."* (It previews `npx get-smarter init .`, shows `0 files changed`, and you approve).
+2. **Talk Normally**: Open Codex, Claude, or Gemini in any IDE and talk to it normally (*"What are we working on?"* or *"Help me build feature X"*).
+3. **Automatic Grounding**: The agent reads the repository's briefing (`AGENTS.md`, `CURRENT_TASK.md`, `DECISIONS.md`) automatically on startup.
+4. **No Copy-Paste Courier Work**: When one agent leaves work for another, it drops a message in `okf/coordination/` and tells you: *"Please tell Codex to check the inbox."* You just tell Codex to check the inbox—no manual copy-pasting required.
+
 It does not make the model more intelligent. It makes an already-capable agent
 smarter about this project—especially the decisions and safety practices its
 owner learned the hard way.
