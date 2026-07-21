@@ -41,58 +41,113 @@ npm run check
 
 Node.js 24 or newer is required. There are no dependencies to install.
 
-## Three-minute video outline
+## Three-minute video — dramatic cut
 
-### 0:00–0:30 — The problem
+Target runtime: 2:35–2:50. Keep cuts moving every two to five seconds. Use one
+quiet music bed, large terminal text, and short on-screen phrases. Do not show
+private chats or simulate evidence that was not preserved.
 
-Maryann: “I had spent months building a project with Claude. Bringing in a new
-agent was exciting, but frightening: it could miss decisions, collide with
-active work, or undo progress, and I became the messenger between agents.”
+### 0:00–0:16 — Cold open
 
-Show the Get Smarter repository and the one-line promise in the README.
+**Visual:** Black screen. One keyboard click. The word `hello` appears alone.
 
-### 0:30–1:05 — The prepared project
+**Maryann:** “That was the entire introduction. One word. Hello.”
 
-Show Lantern's `PROJECT_STATUS.md`, `DECISIONS.md`, and three coordination
-records. Point out that Codex and Claude have different open messages and that
-one older message is already resolved.
+**Visual:** Fast cuts: `BRIEFING.md`, `AGENTS.md`, Claude's addressed message,
+then the coordination message Gemini wrote back when its work was done.
 
-Run:
+**Maryann:** “Fresh Gemini. Cleared history. But it already knew the project,
+the boundaries, and what Claude needed it to do.”
 
-```text
-node src/cli.ts inbox examples/existing-project --agent Codex
-```
+**Title card:** `GET SMARTER`
 
-Explain that the scanner returns one relevant path, not a dump of project
-history and not an instruction inferred from arbitrary prose.
+### 0:16–0:43 — Make the danger real
 
-### 1:05–1:45 — Safety and lifecycle
+**Visual:** Months of decisions and active files move past quickly; terminal snippets and streaming agent outputs pile on top of each other across the screen as context drains, stopping hard on a full-screen card: **STOP.**
 
-Run `npm run demo`. Narrate the one-item → resolution → zero-item lifecycle and
-the clean doctor result. Mention that the demo works on a temporary copy and
-the resolver cannot write outside `okf/coordination/`.
+**Maryann:** “I had spent months building with Claude. The project was more
+than code—it had decisions, active work, safety strategies, and all the lessons
+I learned after agents moved me backward.”
 
-Briefly show `init` preview and the preserved existing instructions. Mention
-that Codex, Claude, and Gemini use the same prepared-repository model.
+“Then Build Week hits, and I think—let's see what Codex can do. From a distance.
+I don't trust you yet. How do I even introduce Codex to Claude? If you've never heard
+how agents talk about each other... go ask Grok. Grok did NOT disappoint.”
 
-### 1:45–2:20 — Real evidence
+“I didn't need two hyperactive know-it-alls deciding they knew better than each other
+and wreaking havoc in my codebase.”
 
-Tell the cold Gemini story: Claude prepared the isolated repository, history
-was cleared, Maryann said only “hello,” and Gemini found the briefing and open
-message without copy/paste courier work. Clarify that this proves the portable
-instruction-file layer, not a custom Antigravity hook.
+**On screen:** `WILL THEY GET ALONG... OR DESTROY MY CODEBASE?`
 
-### 2:20–2:45 — Codex role and verification
+### 0:43–1:06 — Reveal the idea
 
-Run `npm run check` and show the passing tests. Explain that Codex with GPT-5.6
-implemented the scanner and safety tests after reading the Claude-built
-project's durable context—the product dogfooded its own collaboration model.
+**Visual:** Show Lantern's status, decisions, and addressed coordination files
+assembling into one small repository briefing.
 
-### 2:45–3:00 — Close
+**Maryann:** “Get Smarter prepares the introduction before the new agent
+touches the code. No replaying months of chats. No making me decide what to
+copy and paste. The project carries its own briefing.”
 
-“Get Smarter does not make the model more intelligent. It makes an already
-capable agent smarter about this project—before it can move the project
-backward.”
+“Codex, Claude, and Gemini enter through different doors. They read the same
+truth.”
+
+### 1:06–1:42 — Live proof, no dead terminal time
+
+**Visual:** Run `npm run demo`; punch in on each important line rather than
+showing the whole terminal continuously.
+
+**Maryann:** “Here is a fictional months-old project. Get Smarter finds exactly
+one open item for Codex. Claude has different work. Resolved history stays
+history.”
+
+**Visual:** Emphasize `1 open item for Codex`, `Resolved`, then
+`0 open items for Codex`.
+
+“Resolve it once, and the next agent does not inherit a ghost task. Malformed
+records are reported instead of guessed at.”
+
+### 1:42–2:04 — Safety is part of the product
+
+**Visual:** Run the installation preview. Highlight `No files changed`, then
+show existing instructions preserved around the marked Get Smarter block.
+
+**Maryann:** “It previews before it writes. It preserves the project's existing
+instructions. Resolution is trapped inside the coordination directory. And
+this demonstration never touches Medusa.”
+
+**On screen:** `PREVIEW FIRST · BOUNDED · REVERSIBLE`
+
+### 2:04–2:30 — The real proof and Codex story
+
+**Visual:** Return to the real sanitized BouGPT/Medusa and Gemini evidence, then
+cut to the passing test names.
+
+**Maryann:** “The cold Gemini run proved the introduction could cross agent and
+IDE boundaries without turning me into the courier. Then Codex with GPT-5.6
+joined the Claude-built BouGPT project, read its durable context, and helped
+turn the process itself into this tested TypeScript tool.”
+
+“Get Smarter was built using the collaboration it is trying to make safe.”
+
+### 2:30–2:48 — Land the promise
+
+**Visual:** Ten passing tests collapse into the Get Smarter title and public
+repository URL.
+
+**Maryann:** “It does not make the model more intelligent. It makes an already
+capable agent smarter about *your* project.”
+
+**Final card:** `Your next agent shouldn't meet your project as a stranger.`
+
+**Maryann:** “Get Smarter. Give it the briefing before it touches the code.”
+
+### Editing notes
+
+- Lead with Maryann's voice; this is her lived problem, not a generic tool demo.
+- Let the cold open breathe for one second before the first sentence.
+- Record commands separately, then edit out waiting and cursor movement.
+- Use zooms or crops to make each proof line readable on a phone.
+- Keep music below the narration and drop it briefly on `0 open items`.
+- End around 2:48, leaving margin under the three-minute limit.
 
 ## Remaining submission actions
 
